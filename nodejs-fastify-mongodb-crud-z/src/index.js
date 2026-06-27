@@ -1,8 +1,9 @@
 import Fastify from 'fastify'
 import fastifyJwt from '@fastify/jwt'
+import fastifyRateLimit from "@fastify/rate-limit"
 import { getDb } from './db.js'
 import { ObjectId } from 'mongodb'
-import { initAuthRoute, JWT_SECRET, requireRole } from './auth.js';
+import { initAuthRoute, JWT_SECRET, rateLimitOptions, requireRole } from './auth.js';
 
 const isTestEnv = process.env.NODE_ENV === 'test';
 if (!isTestEnv && !process.env.DB_NAME) {
@@ -12,9 +13,9 @@ if (!isTestEnv && !process.env.DB_NAME) {
 
 const fastify = Fastify({})
 
-fastify.register(fastifyJwt,{secret: JWT_SECRET})
+await fastify.register(fastifyJwt,{secret: JWT_SECRET})
+await fastify.register(fastifyRateLimit,rateLimitOptions)
 initAuthRoute(fastify)
-
 
 
 const { dbClient, collections: { dbUsers } } = await getDb()
@@ -251,31 +252,31 @@ export const server = fastify
 // console.log(' createCustomerResponse ', await createCustomerResponse.json())
 
 
-// import { authUsers, ADMIN_SUPER_SECRET } from './auth.js'
-// const adminUser = authUsers.at(0)
-// const memberUser = authUsers.at(1)
-// const user = adminUser
-// console.log(user)
-// const authResponse = await fastify.inject({
-//     method: 'POST',
-//     url: `/v1/auth/service-token`,
-//     payload: {
-//         ...user,
-//         adminSuperSecret: ADMIN_SUPER_SECRET,
-//     },
-// })
-// const { role, serviceToken } = await authResponse.json()
-// 
-// console.log(role, serviceToken)
-//  
-//   const createCustomerResponse = await fastify.inject({
-//       method: 'POST',
-//       url: `/v1/customers`,
-//       headers: {
-//           'Authorization': `bearer ${serviceToken}`
-//           //Não é aconselhado usar service token com Authorization
-//           //Em produção usar X-Service-Token
-//       },
-//       payload: { name: 'test', phone: 'test' },
-//   })
-//   console.log(' createCustomerResponse ', await createCustomerResponse.json())
+ import { authUsers, ADMIN_SUPER_SECRET } from './auth.js'
+ const adminUser = authUsers.at(0)
+ const memberUser = authUsers.at(1)
+ const user = adminUser
+ console.log(user)
+ const authResponse = await fastify.inject({
+     method: 'POST',
+     url: `/v1/auth/service-token`,
+     payload: {
+         ...user,
+         adminSuperSecret: ADMIN_SUPER_SECRET,
+     },
+ })
+ const { role, serviceToken } = await authResponse.json()
+ 
+ console.log(role, serviceToken)
+  
+   const createCustomerResponse = await fastify.inject({
+       method: 'POST',
+       url: `/v1/customers`,
+       headers: {
+           'Authorization': `bearer ${serviceToken}`
+           //Não é aconselhado usar service token com Authorization
+           //Em produção usar X-Service-Token
+       },
+       payload: { name: 'test', phone: 'test' },
+   })
+   console.log(' createCustomerResponse ', await createCustomerResponse.json())
