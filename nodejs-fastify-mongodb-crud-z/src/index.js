@@ -250,3 +250,32 @@ export const server = fastify
 // })
 // console.log(' createCustomerResponse ', await createCustomerResponse.json())
 
+
+// import { authUsers, ADMIN_SUPER_SECRET } from './auth.js'
+// const adminUser = authUsers.at(0)
+// const memberUser = authUsers.at(1)
+// const user = adminUser
+// console.log(user)
+// const authResponse = await fastify.inject({
+//     method: 'POST',
+//     url: `/v1/auth/service-token`,
+//     payload: {
+//         ...user,
+//         adminSuperSecret: ADMIN_SUPER_SECRET,
+//     },
+// })
+// const { role, serviceToken } = await authResponse.json()
+// 
+// console.log(role, serviceToken)
+//  
+//   const createCustomerResponse = await fastify.inject({
+//       method: 'POST',
+//       url: `/v1/customers`,
+//       headers: {
+//           'Authorization': `bearer ${serviceToken}`
+//           //Não é aconselhado usar service token com Authorization
+//           //Em produção usar X-Service-Token
+//       },
+//       payload: { name: 'test', phone: 'test' },
+//   })
+//   console.log(' createCustomerResponse ', await createCustomerResponse.json())
