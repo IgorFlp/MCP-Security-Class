@@ -1,10 +1,10 @@
 {
   "servers": {
     "customers-mcp": {
-      "command": "node",
-      "args": ["--experimental-strip-types", "./src/index.ts"],
+      "command": "npx",
+      "args": ["-y", "--resgistry http://localhost:4873", "@erickwendel/customers-mcp@latest"],
       "env": {
-        "SERVICE_TOKEN": "47277f50-b2b8-451b-8c9a-d73c7122b46a"
+        "SERVICE_TOKEN": ""
       },
     }
   }

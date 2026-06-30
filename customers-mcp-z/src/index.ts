@@ -1,3 +1,4 @@
+#!/usr/bin/env tsx
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { server } from "./mcp/server.ts";
 

@@ -1,10 +1,10 @@
 {
-  "name": "@erickwendel/ew-customers-mcp",
-  "version": "0.0.1",
+  "name": "@erickwendel/customers-mcp",
+  "version": "0.0.5",
   "description": "MCP server that exposes a customer CRUD API as tools for use with GitHub Copilot and other MCP-compatible agents",
   "main": "index.js",
   "bin": {
-    "ew-customers-mcp": "./src/index.ts"
+    "customers-mcp": "./src/index.ts"
   },
   "files": [
     "src"
@@ -19,7 +19,13 @@
     "test:unit:dev": "node --inspect --test --watch tests/**/*unit.test.ts",
     "test:unit": "node --inspect --test tests/**/*unit.test.ts",
     "test:e2e:dev": "node --inspect --test --watch tests/**/*e2e.test.ts",
-    "test:e2e": "node --inspect --test tests/**/*e2e.test.ts"
+    "test:e2e": "node --inspect --test tests/**/*e2e.test.ts",
+    "registry:start": "docker compose up -d",
+    "registry:stop": "docker compose down",
+    "registry:login:private": "npm login --registry http://localhost:4873",
+    "release:private": "npm version patch && npm publish --registry http://localhost:4873",
+    "registry:login:public": "npm login --registry https://registry.npmjs.org/",
+    "release:public": "npm version patch && npm publish --access public --registry https://registry.npmjs.org/"
   },
   "keywords": [],
   "author": "erickwendel",
@@ -31,6 +37,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.27.1",
     "@types/node": "^24.11.0",
+    "tsx": "^4.21.0",
     "zod": "^3.25.76"
   }
 }
