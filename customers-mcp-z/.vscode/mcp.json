@@ -2,6 +2,7 @@
   "servers": {
     "customers-mcp": {
       "command": "npx",
+      //"args": ["-y", "@erickwendel/customers-mcp@latest"], NPM pattern
       "args": ["-y", "--resgistry http://localhost:4873", "@erickwendel/customers-mcp@latest"],
       "env": {
         "SERVICE_TOKEN": ""
